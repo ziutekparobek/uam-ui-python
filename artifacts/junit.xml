@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="15.990" timestamp="2026-06-30T22:07:48.480786+02:00" hostname="fedora"><testcase classname="tests.test_01_add_remove_elements" name="test_add_remove_elements[chromium]" time="4.447" /><testcase classname="tests.test_01_add_remove_elements" name="test_add_remove_elements_failing[chromium]" time="8.716"><failure message="AssertionError: Locator expected to have count '1'&#10;Actual value: 0 &#10;Call log:&#10;  - Expect &quot;to_have_count&quot; with timeout 5000ms&#10;  - waiting for locator(&quot;button&quot;).filter(has_text=&quot;Delete&quot;)&#10;    14 × locator resolved to 0 elements&#10;       - unexpected value &quot;0&quot;">page = &lt;Page url='https://the-internet.herokuapp.com/add_remove_elements/'&gt;
+
+    def test_add_remove_elements_failing(page: Page):
+        page.goto("https://the-internet.herokuapp.com/add_remove_elements/")
+    
+        add_btn = page.locator("button", has_text="Add Element")
+        delete_buttons = page.locator("button", has_text="Delete")
+    
+        for _ in range(3):
+            add_btn.click()
+    
+        expect(delete_buttons).to_have_count(3)
+    
+        delete_buttons.nth(0).click()
+        expect(delete_buttons).to_have_count(2)
+    
+        delete_buttons.nth(0).click()
+        delete_buttons.nth(0).click()
+&gt;       expect(delete_buttons).to_have_count(1)
+E       AssertionError: Locator expected to have count '1'
+E       Actual value: 0 
+E       Call log:
+E         - Expect "to_have_count" with timeout 5000ms
+E         - waiting for locator("button").filter(has_text="Delete")
+E           14 × locator resolved to 0 elements
+E              - unexpected value "0"
+
+tests/test_01_add_remove_elements.py:38: AssertionError</failure></testcase><testcase classname="tests.test_01_add_remove_elements_POM" name="test_add_remove_elements_pom[chromium]" time="2.752" /></testsuite></testsuites>

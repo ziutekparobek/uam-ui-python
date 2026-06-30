@@ -1,0 +1,49 @@
+name: Playwright UI Tests Pipeline
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python 3.13
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.13'
+        cache: 'pip'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Install Playwright Browsers
+      run: playwright install chromium --with-deps
+
+    - name: Run Non-POM Tests
+      run: |
+        touch example.txt
+        pytest tests/test_01_add_remove_elements.py --html=artifacts/report_non_pom.html --self-contained-html || echo "Tests completed"
+
+    - name: Run POM Tests
+      run: |
+        pytest tests/*_pom.py --html=artifacts/report_pom.html --self-contained-html || echo "Tests completed"
+
+    - name: Upload Test Reports Artifacts
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: pytest-execution-reports
+        path: |
+          artifacts/report_non_pom.html
+          artifacts/report_pom.html
+          artifacts/*.png

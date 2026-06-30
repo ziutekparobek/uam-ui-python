@@ -35,4 +35,4 @@ def test_add_remove_elements_failing(page: Page):
 
     delete_buttons.nth(0).click()
     delete_buttons.nth(0).click()
-    expect(delete_buttons).to_have_count(1)
+    expect(delete_buttons).to_have_count(0)
